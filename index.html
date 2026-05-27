@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bro-Hood Cafe | Good Food • Great Hood</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A017;
+    --gold-light: #F0C040;
+    --gold-pale: #f5e6a3;
+    --dark: #0a0a0a;
+    --dark2: #111111;
+    --dark3: #1a1612;
+    --cream: #f9f3e3;
+    --text-light: #e8d9b0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text-light);
+    font-family: 'Lato', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ===== NOISE TEXTURE OVERLAY ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.3;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 48px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-logo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 120px 24px 80px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(212,160,23,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(212,160,23,0.07) 0%, transparent 50%),
+      linear-gradient(180deg, #0a0a0a 0%, #1a1208 50%, #0a0a0a 100%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(212,160,23,0.02) 2px,
+      rgba(212,160,23,0.02) 4px
+    );
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    padding: 6px 24px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    animation: fadeDown 1s ease both;
+  }
+
+  .cup-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    display: block;
+    animation: fadeDown 1s 0.1s ease both;
+    filter: drop-shadow(0 0 20px rgba(212,160,23,0.6));
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(3rem, 10vw, 7rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--gold);
+    text-shadow:
+      0 0 40px rgba(212,160,23,0.4),
+      0 2px 0 rgba(0,0,0,0.8);
+    animation: fadeDown 1s 0.2s ease both;
+    letter-spacing: 4px;
+  }
+
+  .hero-sub {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    letter-spacing: 8px;
+    color: var(--gold-pale);
+    margin: 12px 0 8px;
+    animation: fadeDown 1s 0.3s ease both;
+  }
+
+  .hero-tagline {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    color: rgba(212,160,23,0.6);
+    margin-bottom: 40px;
+    animation: fadeDown 1s 0.4s ease both;
+  }
+
+  .gold-divider {
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0 auto 40px;
+    animation: fadeIn 1s 0.5s ease both;
+  }
+
+  .hero-offer {
+    background: linear-gradient(135deg, rgba(212,160,23,0.15), rgba(212,160,23,0.05));
+    border: 1px solid rgba(212,160,23,0.4);
+    padding: 18px 40px;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    letter-spacing: 2px;
+    color: var(--gold-light);
+    animation: fadeIn 1s 0.6s ease both;
+    position: relative;
+  }
+
+  .hero-offer span {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    margin-top: 40px;
+    animation: fadeIn 1s 0.7s ease both;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), #b8860b);
+    color: #000;
+    padding: 14px 36px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+
+  .btn-gold:hover {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(212,160,23,0.4);
+  }
+
+  .btn-outline {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 14px 36px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover {
+    background: rgba(212,160,23,0.1);
+    transform: translateY(-2px);
+  }
+
+  /* ===== SECTION HEADER ===== */
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: var(--gold-light);
+    text-shadow: 0 0 30px rgba(212,160,23,0.3);
+  }
+
+  /* ===== HIGHLIGHTS ===== */
+  .highlights {
+    padding: 80px 24px;
+    background: linear-gradient(180deg, var(--dark) 0%, var(--dark3) 100%);
+  }
+
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .highlight-card {
+    background: rgba(212,160,23,0.04);
+    border: 1px solid rgba(212,160,23,0.15);
+    padding: 40px 30px;
+    text-align: center;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .highlight-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+
+  .highlight-card:hover { background: rgba(212,160,23,0.08); }
+  .highlight-card:hover::before { transform: scaleX(1); }
+
+  .highlight-icon { font-size: 2.5rem; display: block; margin-bottom: 16px; }
+
+  .highlight-price {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .highlight-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    color: var(--text-light);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .highlight-desc {
+    font-size: 0.8rem;
+    color: rgba(232,217,176,0.5);
+    letter-spacing: 1px;
+  }
+
+  /* ===== MENU SECTION ===== */
+  .menu-section {
+    padding: 80px 24px;
+    background: var(--dark2);
+  }
+
+  .menu-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 50px;
+  }
+
+  .tab-btn {
+    padding: 10px 24px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid rgba(212,160,23,0.3);
+    color: rgba(232,217,176,0.6);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--gold);
+    color: #000;
+    border-color: var(--gold);
+    font-weight: 700;
+  }
+
+  .menu-panel { display: none; }
+  .menu-panel.active { display: block; }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .menu-item {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(212,160,23,0.1);
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    transition: all 0.3s;
+  }
+
+  .menu-item:hover {
+    background: rgba(212,160,23,0.06);
+    border-color: rgba(212,160,23,0.3);
+  }
+
+  .item-info { flex: 1; padding-right: 16px; }
+
+  .item-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  .item-desc {
+    font-size: 0.72rem;
+    color: rgba(232,217,176,0.4);
+    line-height: 1.5;
+  }
+
+  .item-price {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .menu-category-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin: 40px 0 20px;
+    text-align: center;
+    letter-spacing: 2px;
+  }
+
+  .menu-category-title:first-child { margin-top: 0; }
+
+  /* ===== OFFERS ===== */
+  .offers-section {
+    padding: 80px 24px;
+    background: linear-gradient(135deg, var(--dark3) 0%, #0d0d0d 100%);
+  }
+
+  .offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .offer-card {
+    border: 1px solid rgba(212,160,23,0.3);
+    padding: 40px 30px;
+    text-align: center;
+    position: relative;
+    background: linear-gradient(135deg, rgba(212,160,23,0.08), transparent);
+    transition: all 0.4s;
+  }
+
+  .offer-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    box-shadow: 0 20px 60px rgba(212,160,23,0.15);
+  }
+
+  .offer-tag {
+    position: absolute;
+    top: -1px; right: 24px;
+    background: var(--gold);
+    color: #000;
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    font-weight: 700;
+  }
+
+  .offer-icon { font-size: 3rem; display: block; margin-bottom: 16px; }
+
+  .offer-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    margin-bottom: 12px;
+  }
+
+  .offer-desc {
+    font-size: 0.85rem;
+    color: rgba(232,217,176,0.6);
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+  }
+
+  .offer-price {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    display: block;
+    margin-top: 16px;
+  }
+
+  /* ===== CONTACT ===== */
+  .contact-section {
+    padding: 80px 24px;
+    background: var(--dark);
+    text-align: center;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+    max-width: 800px;
+    margin: 0 auto 60px;
+  }
+
+  .contact-item .contact-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .contact-item .contact-value {
+    font-size: 1rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  .contact-item .contact-icon { font-size: 1.5rem; display: block; margin-bottom: 12px; }
+
+  .delivery-box {
+    max-width: 500px;
+    margin: 0 auto 60px;
+    border: 1px solid rgba(212,160,23,0.25);
+    padding: 30px;
+    background: rgba(212,160,23,0.04);
+  }
+
+  .delivery-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .delivery-info {
+    font-size: 0.82rem;
+    color: rgba(232,217,176,0.6);
+    line-height: 1.8;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 40px 24px;
+    background: #050505;
+    text-align: center;
+    border-top: 1px solid rgba(212,160,23,0.1);
+  }
+
+  .footer-logo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .footer-tagline {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    color: rgba(212,160,23,0.4);
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { gap: 16px; }
+    .nav-links a { font-size: 0.65rem; letter-spacing: 1px; }
+    .hero { padding: 100px 16px 60px; }
+    .highlights, .menu-section, .offers-section, .contact-section { padding: 60px 16px; }
+  }
+
+  @media (max-width: 480px) {
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">BRO-HOOD</a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#offers">Offers</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Est. 2021 &nbsp;•&nbsp; Since Day One</div>
+  <span class="cup-icon">☕</span>
+  <h1 class="hero-title">BRO-HOOD</h1>
+  <p class="hero-sub">C A F E</p>
+  <p class="hero-tagline">GOOD FOOD &nbsp;•&nbsp; GREAT HOOD</p>
+  <div class="gold-divider"></div>
+  <div class="hero-offer">
+    🍕 &nbsp;<span>BUY 1 GET 1 FREE</span> &nbsp;on Any Large Pizza!
+  </div>
+  <div class="hero-cta">
+    <a href="#menu" class="btn-gold">Explore Menu</a>
+    <a href="#contact" class="btn-outline">Find Us</a>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section class="highlights" id="highlights">
+  <div class="section-header">
+    <span class="section-label">Our Bestsellers</span>
+    <h2 class="section-title">Starting At</h2>
+  </div>
+  <div class="highlights-grid">
+    <div class="highlight-card">
+      <span class="highlight-icon">🍕</span>
+      <span class="highlight-price">₹59</span>
+      <p class="highlight-name">Pizza</p>
+      <p class="highlight-desc">Soya • Onion • Corn & more</p>
+    </div>
+    <div class="highlight-card">
+      <span class="highlight-icon">🍔</span>
+      <span class="highlight-price">₹33</span>
+      <p class="highlight-name">Burger</p>
+      <p class="highlight-desc">Aloo Tikki • Veg • Cheesy</p>
+    </div>
+    <div class="highlight-card">
+      <span class="highlight-icon">🥟</span>
+      <span class="highlight-price">₹66</span>
+      <p class="highlight-name">Momos</p>
+      <p class="highlight-desc">Steam / Fried • Veg & Paneer</p>
+    </div>
+    <div class="highlight-card">
+      <span class="highlight-icon">🍜</span>
+      <span class="highlight-price">₹50</span>
+      <p class="highlight-name">Maggi</p>
+      <p class="highlight-desc">Plain • Veg • Tandoori • Peri Peri</p>
+    </div>
+    <div class="highlight-card">
+      <span class="highlight-icon">🥤</span>
+      <span class="highlight-price">₹77</span>
+      <p class="highlight-name">Shakes</p>
+      <p class="highlight-desc">Chocolate • Oreo • Strawberry</p>
+    </div>
+    <div class="highlight-card">
+      <span class="highlight-icon">🌯</span>
+      <span class="highlight-price">₹60</span>
+      <p class="highlight-name">Wraps</p>
+      <p class="highlight-desc">Aloo Patty • Veg • Cheesy • Paneer</p>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-header">
+    <span class="section-label">Full Menu</span>
+    <h2 class="section-title">What We Serve</h2>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="showTab('pizza')">🍕 Pizza</button>
+    <button class="tab-btn" onclick="showTab('burgers')">🍔 Burgers</button>
+    <button class="tab-btn" onclick="showTab('pasta')">🍝 Pasta</button>
+    <button class="tab-btn" onclick="showTab('momos')">🥟 Momos</button>
+    <button class="tab-btn" onclick="showTab('drinks')">🥤 Drinks</button>
+    <button class="tab-btn" onclick="showTab('more')">🍟 More</button>
+  </div>
+
+  <!-- PIZZA -->
+  <div class="menu-panel active" id="tab-pizza">
+    <div class="menu-grid">
+      <div style="grid-column: 1/-1;">
+        <p class="menu-category-title">Plain Pizza</p>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="item-info"><p class="item-name">Single Cheese Pizza</p></div><span class="item-price">₹99</span></div>
+          <div class="menu-item"><div class="item-info"><p class="item-name">Double Cheese Pizza</p></div><span class="item-price">₹119</span></div>
+          <div class="menu-item"><div class="item-info"><p class="item-name">Cheese Mushroom Pizza</p></div><span class="item-price">₹119</span></div>
+          <div class="menu-item"><div class="item-info"><p class="item-name">Cheese Corn Pizza</p></div><span class="item-price">₹119</span></div>
+          <div class="menu-item"><div class="item-info"><p class="item-name">Cheese Onion / Tomato / Capsicum</p></div><span class="item-price">₹119</span></div>
+        </div>
+        <p class="menu-category-title">Veg - 1</p>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="item-info"><p class="item-name">Farm House Pizza</p><p class="item-desc">Onion, Capsicum, Mushroom, Tomato</p></div><span class="item-price">₹133+</span></div>
+          <div class="menu-item"><div class="item-info"><p class="item-name">Tandoori Paneer Pizza</p><p class="item-desc">Onion, Red Paprika, Paneer</p></div><span class="item-price">₹144+</span></div>
+          <div class="menu-item"><div class="item-info"><p class="item-name">Makhani Paneer Pizza</p><p class="item-desc">Capsicum, Paneer</p></div><span class="item-price">₹144+</span></div>
+          <div class="menu-item"><div class="item-info"><p class="item-name">Achari Paneer Pizza</p><p class="item-desc">Corn, Paneer, Capsicum</p></div><span class="item-price">₹144+</span></div>
+        </div>
+        <p class="menu-category-title">Veg - 2 & 3</p>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="item-info"><p class="item-name">Classic Pizza</p><p class="item-desc">Onion, Capsicum, Mushroom, Corn, Paneer</p></div><span class="item-price">₹166+</span></div>
+          <div class="menu-item"><div class="item-info"><p class="item-name">Peppy Paneer Pizza</p><p class="item-desc">Capsicum, Paneer, Red Paprika</p></div><span class="item-price">₹166+</span></div>
+          <div class="menu-item"><div class="item-info"><p class="item-name">Black & White Pizza</p><p class="item-desc">Jalapeño, Black Olives, Corn</p></div><span class="item-price">₹166+</span></div>
+          <div class="menu-item"><div class="item-info"><p class="item-name">Mix Veg Pizza</p><p class="item-desc">Capsicum, Corn, Mushroom, Jalapeño, Tomato</p></div><span class="item-price">₹199+</span></div>
+          <div class="menu-item"><div class="item-info"><p class="item-name">Special Corn Paneer Pizza</p></div><span class="item-price">₹199+</span></div>
+          <div class="menu-item"><div class="item-info"><p class="item-name">Achari Crust Supreme Pizza</p></div><span class="item-price">₹199+</span></div>
+        </div>
+        <p style="text-align:center; color: rgba(212,160,23,0.5); font-size: 0.75rem; letter-spacing:2px; margin-top:16px;">S (Small) • M (Medium) • L (Large) &nbsp;|&nbsp; Buy 1 Get 1 FREE on Large!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BURGERS -->
+  <div class="menu-panel" id="tab-burgers">
+    <div class="menu-grid" style="max-width:1100px; margin:0 auto;">
+      <div class="menu-item"><div class="item-info"><p class="item-name">Aloo Tikki Burger</p></div><span class="item-price">₹33</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Veg Burger</p></div><span class="item-price">₹55</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Pub-G Burger</p></div><span class="item-price">₹66</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Cheesy Burger</p></div><span class="item-price">₹77</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Corn Burger</p></div><span class="item-price">₹66</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Paneer Burger</p></div><span class="item-price">₹88</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Jumbo Burger</p></div><span class="item-price">₹99</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Taj Burger</p></div><span class="item-price">₹111</span></div>
+      <p class="menu-category-title" style="grid-column:1/-1;">Combo Meals</p>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Combo (Cold Drink + Fries + Burger)</p></div><span class="item-price">₹99</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">3 Burger + Coke + Sandwich</p></div><span class="item-price">₹177</span></div>
+    </div>
+  </div>
+
+  <!-- PASTA -->
+  <div class="menu-panel" id="tab-pasta">
+    <div class="menu-grid" style="max-width:1100px; margin:0 auto;">
+      <div class="menu-item"><div class="item-info"><p class="item-name">Red Pasta</p></div><span class="item-price">₹88</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">White Pasta</p></div><span class="item-price">₹111</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Tandoori Pasta</p></div><span class="item-price">₹99</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Makhani Pasta</p></div><span class="item-price">₹122</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Mix Sauce Pasta</p></div><span class="item-price">₹144</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Cheesy Jalapeno Pasta</p></div><span class="item-price">₹122</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Cheesy Corn Pasta</p></div><span class="item-price">₹133</span></div>
+      <p class="menu-category-title" style="grid-column:1/-1;">Sandwich</p>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Grilled Sandwich</p></div><span class="item-price">₹66</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Hot Spicy Sandwich</p></div><span class="item-price">₹77</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Cheese Grilled Sandwich</p></div><span class="item-price">₹88</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Paneer Sandwich</p></div><span class="item-price">₹99</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Supreme Sandwich</p></div><span class="item-price">₹111</span></div>
+      <p class="menu-category-title" style="grid-column:1/-1;">Wraps</p>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Aloo Patty Wrap</p></div><span class="item-price">₹60</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Veg Wrap</p></div><span class="item-price">₹66</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Cheesy Wrap</p></div><span class="item-price">₹88</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Paneer Wrap</p></div><span class="item-price">₹99</span></div>
+    </div>
+  </div>
+
+  <!-- MOMOS -->
+  <div class="menu-panel" id="tab-momos">
+    <div class="menu-grid" style="max-width:800px; margin:0 auto;">
+      <div class="menu-item"><div class="item-info"><p class="item-name">Veg Momos (Steam)</p></div><span class="item-price">₹66</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Veg Momos (Fried)</p></div><span class="item-price">₹77</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Paneer Momos (Steam)</p></div><span class="item-price">₹99</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Paneer Momos (Fried)</p></div><span class="item-price">₹111</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Spring Roll</p></div><span class="item-price">₹88</span></div>
+      <p class="menu-category-title" style="grid-column:1/-1;">Desserts</p>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Ice Cream – Vanilla / Strawberry / Chocolate / Butterscotch</p></div><span class="item-price">₹39</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Choco Lava Cake</p></div><span class="item-price">₹88</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Choco Lava Cake with Ice Cream</p></div><span class="item-price">₹111</span></div>
+    </div>
+  </div>
+
+  <!-- DRINKS -->
+  <div class="menu-panel" id="tab-drinks">
+    <div class="menu-grid" style="max-width:1100px; margin:0 auto;">
+      <p class="menu-category-title" style="grid-column:1/-1;">Shakes</p>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Strawberry Shake</p></div><span class="item-price">₹77 / ₹88</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Chocolate Shake</p></div><span class="item-price">₹77 / ₹88</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Vanilla Shake</p></div><span class="item-price">₹66 / ₹77</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Oreo Shake</p></div><span class="item-price">₹77 / ₹88</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Blueberry Shake</p></div><span class="item-price">₹77 / ₹88</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Mango Shake</p></div><span class="item-price">₹66 / ₹77</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Butterscotch Shake</p></div><span class="item-price">₹77 / ₹88</span></div>
+      <p class="menu-category-title" style="grid-column:1/-1;">Hot & Cold Drinks</p>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Hot Coffee</p></div><span class="item-price">₹40 / ₹60</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Cold Coffee</p></div><span class="item-price">₹77 / ₹88</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Special Masala Tea</p><p class="item-desc">R / M / L</p></div><span class="item-price">₹15 / 20 / 30</span></div>
+      <p class="menu-category-title" style="grid-column:1/-1;">Mocktails</p>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Mint Mojito</p></div><span class="item-price">₹66 / ₹88</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Spicy Mango</p></div><span class="item-price">₹77 / ₹99</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Fresh Lemon Soda</p></div><span class="item-price">₹55 / ₹77</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Blueberry Mocktail</p></div><span class="item-price">₹77 / ₹99</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Watermelon Mocktail</p></div><span class="item-price">₹55 / ₹77</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Rooh Afza</p></div><span class="item-price">₹33 / ₹66</span></div>
+    </div>
+  </div>
+
+  <!-- MORE -->
+  <div class="menu-panel" id="tab-more">
+    <div class="menu-grid" style="max-width:1100px; margin:0 auto;">
+      <p class="menu-category-title" style="grid-column:1/-1;">Maggi</p>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Plain Maggi</p></div><span class="item-price">₹50</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Veg Maggi</p></div><span class="item-price">₹55</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Tandoori Maggi</p></div><span class="item-price">₹77</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Tomato Maggi</p></div><span class="item-price">₹77</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Peri-Peri Maggi</p></div><span class="item-price">₹88</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Cheese Sweet Corn Maggi</p></div><span class="item-price">₹99</span></div>
+      <p class="menu-category-title" style="grid-column:1/-1;">Fries & Snacks</p>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Salted Fries</p></div><span class="item-price">₹66</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Masala Fries</p></div><span class="item-price">₹77</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Peri-Peri Fries</p></div><span class="item-price">₹77</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Saucy Fries</p></div><span class="item-price">₹88</span></div>
+      <p class="menu-category-title" style="grid-column:1/-1;">Corn Special</p>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Sweet Corn</p></div><span class="item-price">₹55 / ₹77</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Veg Corn</p></div><span class="item-price">₹66 / ₹88</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Cheesy Veg Corn</p></div><span class="item-price">₹77 / ₹88</span></div>
+      <p class="menu-category-title" style="grid-column:1/-1;">Breads & Salad</p>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Garlic Bread</p></div><span class="item-price">₹66</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Veg Loaded Garlic Bread</p></div><span class="item-price">₹88</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Stuffed Garlic Bread</p></div><span class="item-price">₹99</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Veg Salad</p></div><span class="item-price">₹88</span></div>
+      <div class="menu-item"><div class="item-info"><p class="item-name">Paneer Salad</p></div><span class="item-price">₹99</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section class="offers-section" id="offers">
+  <div class="section-header">
+    <span class="section-label">Special Deals</span>
+    <h2 class="section-title">Today's Offers</h2>
+  </div>
+  <div class="offers-grid">
+    <div class="offer-card">
+      <span class="offer-tag">HOT DEAL</span>
+      <span class="offer-icon">🍕</span>
+      <h3 class="offer-title">Buy 1 Get 1 FREE</h3>
+      <p class="offer-desc">On any Large Pizza! Dine in or order and get double the fun with your favourite pizza.</p>
+      <span class="offer-price">Large Pizza</span>
+    </div>
+    <div class="offer-card">
+      <span class="offer-tag">VALUE</span>
+      <span class="offer-icon">🍔</span>
+      <h3 class="offer-title">Combo Meal</h3>
+      <p class="offer-desc">Cold Drink + Fries + Burger — the perfect meal deal for you and your bro.</p>
+      <span class="offer-price">@ ₹99</span>
+    </div>
+    <div class="offer-card">
+      <span class="offer-tag">CELEBRATE</span>
+      <span class="offer-icon">🎂</span>
+      <h3 class="offer-title">Birthday Party</h3>
+      <p class="offer-desc">Book our celebration space for your birthday and get a FREE cake with your party!</p>
+      <span class="offer-price">Free Cake 🎁</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-header">
+    <span class="section-label">Visit Us</span>
+    <h2 class="section-title">Find Bro-Hood</h2>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-item">
+      <span class="contact-icon">📞</span>
+      <span class="contact-label">Call Us</span>
+      <p class="contact-value">7877251006<br>9602852025</p>
+    </div>
+    <div class="contact-item">
+      <span class="contact-icon">📍</span>
+      <span class="contact-label">Address</span>
+      <p class="contact-value">650 Vinoba Basti<br>Durga Mandir Market<br>Near Payal Cinema</p>
+    </div>
+    <div class="contact-item">
+      <span class="contact-icon">⏰</span>
+      <span class="contact-label">Hours</span>
+      <p class="contact-value">Open Daily<br>Morning till Late Night</p>
+    </div>
+  </div>
+
+  <div class="delivery-box">
+    <p class="delivery-title">🛵 &nbsp; Home Delivery Available</p>
+    <p class="delivery-info">
+      Minimum Order: ₹300 &nbsp;•&nbsp; Delivery Charge: ₹30<br>
+      Call us to place your order now!
+    </p>
+  </div>
+
+  <a href="tel:7877251006" class="btn-gold">📞 &nbsp;Call to Order Now</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">BRO-HOOD CAFE</span>
+  <div class="gold-divider" style="margin: 16px auto;"></div>
+  <p class="footer-tagline">GOOD FOOD &nbsp;•&nbsp; GREAT HOOD &nbsp;•&nbsp; SINCE 2021</p>
+</footer>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+
+</body>
+                                                      </html>
